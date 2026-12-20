@@ -1,89 +1,90 @@
 # SALMAN.OS
 
-### An Interactive Software Portfolio
+**My portfolio, built as a small software environment rather than a traditional portfolio page.**
 
-[![Live Portfolio](https://img.shields.io/badge/Live%20Portfolio-Open%20SALMAN.OS-111827?style=for-the-badge)](https://salman-os-one.vercel.app/)
+[Open SALMAN.OS](https://salman-os-one.vercel.app/)
 
-SALMAN.OS is a portfolio presented as a software operating environment. It is built with React, TypeScript, Vite, Redux Toolkit, and React Router.
+I wanted this project to feel like using a desktop: you can open applications, move between windows, search, change the appearance, and explore the work from one place.
 
-The experience combines a desktop-style interface, application windows, keyboard navigation, configurable themes, and the NEURAL FLOW animated background.
+It's built with React, TypeScript, Vite, Redux Toolkit, and React Router.
 
-## Technology
+## Run it locally
 
-- React and TypeScript
-- Vite
-- Redux Toolkit
-- React Router
-- CSS-based design tokens and themes
+You'll need Node.js 24 and npm.
 
-## Commands
+```bash
+npm ci
+npm run dev
+```
 
-| Command | Purpose |
+Other useful commands:
+
+| Command | What it does |
 |---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Type-check and create the production build |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run the automated tests |
+| `npm run build` | Type-checks and creates the production build |
+| `npm run preview` | Runs the production build locally |
+| `npm run lint` | Runs ESLint |
+| `npm test` | Runs the automated tests |
 
-## Project Structure
+## Finding your way around the code
 
-- Desktop shell (status bar, dock, home screens, intro): `src/components/desktop`
-- Window frame and geometry: `src/components/windows`
-- Applications: `src/features`, registered in `src/components/desktop/apps.ts`
-- Window state: `src/store/slices/desktopSlice.ts`
-- Animated background, NEURAL FLOW: `src/components/neural`
+- `src/components/desktop` — the desktop shell, status bar, dock, home screens, and intro
+- `src/components/windows` — window frames and geometry
+- `src/features` — the applications
+- `src/components/desktop/apps.ts` — application registration
+- `src/store/slices/desktopSlice.ts` — window state
+- `src/components/neural` — the NEURAL FLOW background
 
-Routes open the matching window. On desktop, opening or closing windows adds no history entries. On mobile each application is a page, so back returns home.
+Routes open their matching window. On desktop, opening and closing windows doesn't add browser-history entries. On mobile, each application is a page, so the browser back button returns home.
 
-### Keyboard Shortcuts
+## A couple of things to try
 
-- `Ctrl+K` (or `Command+K` on Apple devices): search applications, repositories, and themes.
-- `Ctrl+'` or `Ctrl+``: switch to the next window.
-- `SYSTEM.SETTINGS`: view the complete shortcut list.
+- Press `Ctrl+K` (or `Command+K` on Apple devices) to search applications, repositories, and themes.
+- Press `Ctrl+'` or `Ctrl+`` to switch to the next window.
+- Open `SYSTEM.SETTINGS` to see the full shortcut list.
 
 ## NEURAL FLOW
 
-The particle network behind the desktop draws on one canvas, outside React. It runs at up to 60 frames per second on the open desktop and 30 behind a window, stands still while the visitor types, and pauses when a window covers it. On slow devices it lowers its quality, then stops moving if that is not enough. Setting Motion to Reduce, or the device's own reduced-motion setting, shows a still picture instead.
+The animated particle network is drawn on a canvas outside React. It can run at up to 60 frames per second on the open desktop and 30 behind a window. It pauses when a window covers it, stays still while someone types, and reduces its quality on slower devices. Reduced Motion — either in the app or in the device settings — displays a still image instead.
 
-To remove it, delete `<NeuralFlow />` and its import from `src/components/desktop/OperatingEnvironment.tsx`. The original background returns, and nothing else depends on it.
+The component lives in `src/components/neural`. It's mounted in `src/components/desktop/OperatingEnvironment.tsx`.
 
-## Browser Storage
+## Browser storage
 
-| Storage key | Contents |
+The app keeps these values in the browser:
+
+| Key | Used for |
 |---|---|
 | `salman-os:settings:v1` | Theme, motion, and contrast preferences |
 | `salman-os:student_reg_form:v1` | Registrations saved in REGISTRATION.EXE |
-| `salman-os:intro-seen:v1` | Session only: the startup intro has played |
+| `salman-os:intro-seen:v1` | Session state for the startup intro |
 
-The application stores the listed data in the browser. The repository list is fixed data in `src/features/projects/repositories.ts`, not a live GitHub connection.
+The repository list is local project data in `src/features/projects/repositories.ts`; it isn't fetched live from GitHub.
 
-## Design System
+## Design and layout
 
-- Tokens and themes: `src/styles/tokens.css`
-- Base element styles: `src/styles/base.css`
-- UI components: `src/components/ui`
-- Development-only component preview: run `npm run dev` and open `/design-system.html`.
+- Theme tokens: `src/styles/tokens.css`
+- Base styles: `src/styles/base.css`
+- Reusable UI components: `src/components/ui`
+- Development component preview: run the dev server and visit `/design-system.html`
 
-The breakpoint is 768px: narrower is mobile, 768px and wider is desktop.
+The layout switches to mobile below 768px.
 
-## Security
+## Security and deployment
 
-`npm run build` adds a Content Security Policy to `index.html` (see `vite.config.ts`). The policy and response headers are configured for the current static application. Any future API or analytics integration should be reviewed against those restrictions. `vercel.json` sends `frame-ancestors 'none'` and the other security headers as response headers.
+The build adds a Content Security Policy through `vite.config.ts`. Response headers, including `frame-ancestors 'none'`, are configured in `vercel.json`. If you add an API or analytics service later, review the policy and headers as part of that change.
 
-## Deployment
+The site is a static Vite build deployed on Vercel. It doesn't currently need a server, database, or environment variables.
 
-The site is static files and is set up for Vercel. It needs no environment variables, server, or database. Builds use Node.js 24, set by `engines` in `package.json`.
+Before deploying, run:
 
-1. Run `npm ci`, `npm run lint`, `npm test`, and `npm run build`. All must pass.
-2. Commit and push to `main`. Vercel publishes what is on GitHub, not what is on your computer.
-3. First time only: in Vercel, choose **Add New > Project** and import the GitHub repository. Keep the detected settings (framework Vite, output `dist`) and deploy. Do this after the push, because importing publishes `main` at once.
-4. Open the site and check `/projects`, a refresh on `/terminal`, and a wrong address such as `/wrong`, which must show the 404 page.
+```bash
+npm ci
+npm run lint
+npm test
+npm run build
+```
 
-After that, every push to `main` publishes a new version, and other branches get a preview address. To undo a release, use **Instant Rollback** in Vercel. The free plan can return to the previous release only. After a rollback, new pushes do not go live until you promote a deployment in Vercel.
+All four commands should pass before pushing to `main`. Vercel deploys the version on GitHub. After deployment, check `/projects`, refresh `/terminal`, and visit an unknown route such as `/wrong` to confirm the 404 page appears.
 
-`vercel.json` holds the routes, response headers, and caching:
-
-- Each route in `src/app/router.tsx`, and each repository, needs a matching entry under `rewrites`. Vercel's patterns are case-sensitive, so they list both cases of every letter. `npm test` fails if a route or repository is missing.
-- Any other address gets `404.html`, which the build copies from `index.html`.
-- There is no caching rule: it would also apply to missing files. Browsers check with Vercel before reusing a file.
+The route rewrites and response headers are in `vercel.json`. Routes are also covered by tests, so keep that file in step with any route or repository changes.
