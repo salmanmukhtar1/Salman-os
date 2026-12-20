@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/([Pp][Rr][Oo][Jj][Ee][Cc][Tt][Ss]|[Rr][Ee][Gg][Ii][Ss][Tt][Rr][Aa][Tt][Ii][Oo][Nn]|[Tt][Ee][Rr][Mm][Ii][Nn][Aa][Ll])",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/([Pp][Rr][Oo][Jj][Ee][Cc][Tt][Ss]|[Ii][Nn][Ss][Pp][Ee][Cc][Tt])/([Rr][Ee][Aa][Cc][Tt]|[Jj][Aa][Vv][Aa][Ss][Cc][Rr][Ii][Pp][Tt]|[Tt][Yy][Pp][Ee][Ss][Cc][Rr][Ii][Pp][Tt]|[Cc][Ss][Ss]|[Hh][Tt][Mm][Ll]|[Tt][Aa][Ii][Ll][Ww][Ii][Nn][Dd][Cc][Ss][Ss])",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ]
+}

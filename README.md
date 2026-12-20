@@ -1,75 +1,100 @@
-# React + TypeScript + Vite
+# SALMAN.OS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A portfolio presented as a software operating environment, built with React,
+TypeScript, Vite, Redux Toolkit and React Router.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and create the production build |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run the automated tests |
 
-## React Compiler
+## Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Desktop shell (status bar, dock, home screens, intro): `src/components/desktop`
+- Window frame and geometry: `src/components/windows`
+- Applications: `src/features`, registered in `src/components/desktop/apps.ts`
+- Window state: `src/store/slices/desktopSlice.ts`
+- Animated background, NEURAL FLOW: `src/components/neural`
 
-## Expanding the ESLint configuration
+Routes open the matching window. On desktop, opening or closing windows adds no
+history entries. On mobile each application is a page, so back returns home.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Ctrl+K (Command+K on Apple devices) searches applications, repositories and
+themes. Ctrl+' or Ctrl+` switches to the next window. SYSTEM.SETTINGS lists
+every shortcut.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## NEURAL FLOW
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The particle network behind the desktop draws on one canvas, outside React. It
+runs at up to 60 frames per second on the open desktop and 30 behind a window,
+stands still while the visitor types, and pauses when a window covers it. On slow
+devices it lowers its quality, then stops moving if that is not enough. Setting
+Motion to Reduce, or the device's own reduced-motion setting, shows a still
+picture instead.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+To remove it, delete `<NeuralFlow />` and its import from
+`src/components/desktop/OperatingEnvironment.tsx`. The original background
+returns, and nothing else depends on it.
 
-```
+## Data kept in the browser
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+| Storage key | Contents |
+|---|---|
+| `salman-os:settings:v1` | Theme, motion and contrast preferences |
+| `salman-os:student_reg_form:v1` | Registrations saved in REGISTRATION.EXE |
+| `salman-os:intro-seen:v1` | Session only: the startup intro has played |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Nothing is sent to a server. The repository list is fixed data in
+`src/features/projects/repositories.ts`, not a live GitHub connection.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Design system
 
-```
+- Tokens and themes: `src/styles/tokens.css`
+- Base element styles: `src/styles/base.css`
+- UI components: `src/components/ui`
+- Component preview, development only: run `npm run dev` and open
+  `/design-system.html`. It is not part of the production build.
+
+The breakpoint is 768px: narrower is mobile, 768px and wider is desktop.
+
+## Security policy
+
+`npm run build` adds a Content Security Policy to `index.html` (see
+`vite.config.ts`). It allows only the site's own files and blocks every network
+request from scripts, so a future API or analytics service must be added to it.
+A meta tag cannot stop other sites from framing this one, so `vercel.json` sends
+`frame-ancestors 'none'` and the other security headers as response headers.
+
+## Deployment
+
+The site is static files and is set up for [Vercel](https://vercel.com). It needs
+no environment variables, server or database. Builds use Node.js 24, set by
+`engines` in `package.json`.
+
+1. Run `npm ci`, `npm run lint`, `npm test` and `npm run build`. All must pass.
+2. Commit and push to `main`. Vercel publishes what is on GitHub, not what is on
+   your computer.
+3. First time only: in Vercel, choose **Add New > Project** and import the GitHub
+   repository. Keep the detected settings (framework Vite, output `dist`) and
+   deploy. Do this after the push, because importing publishes `main` at once.
+4. Open the site and check `/projects`, a refresh on `/terminal`, and a wrong
+   address such as `/wrong`, which must show the 404 page.
+
+After that, every push to `main` publishes a new version, and other branches get
+a preview address. To undo a release, use **Instant Rollback** in Vercel. The
+free plan can return to the previous release only. After a rollback, new pushes
+do not go live until you promote a deployment in Vercel.
+
+`vercel.json` holds the routes, response headers and caching:
+
+- Each route in `src/app/router.tsx`, and each repository, needs a matching entry
+  under `rewrites`. Vercel's patterns are case-sensitive, so they list both cases
+  of every letter. `npm test` fails if a route or repository is missing.
+- Any other address gets `404.html`, which the build copies from `index.html`.
+- There is no caching rule: it would also apply to missing files. Browsers check
+  with Vercel before reusing a file.

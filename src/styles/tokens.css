@@ -1,0 +1,149 @@
+/*
+ * SALMAN.OS design tokens.
+ *
+ * Breakpoint: 768px. Below is mobile, 768px and above is desktop. Custom
+ * properties cannot be used inside media queries, so every stylesheet writes
+ * `@media (width >= 768px)` literally. Styles are mobile-first.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Approved palette */
+  --color-bg: #080b10;
+  --color-bg-secondary: #10151d;
+  --color-surface: #151c26;
+  --color-surface-elevated: #1b2430;
+  --color-text: #f4f7fb;
+  --color-text-secondary: #9aa8b8;
+  /* Below 4.5:1 on surfaces: use for decoration, control outlines and disabled
+     text only, never for information the user needs to read. */
+  --color-text-muted: #687789;
+  --color-border: #293544;
+  --color-success: #54c99a;
+  --color-warning: #e7b65c;
+  --color-error: #e47777;
+
+  /* Theme accents. Amber and emerald reuse approved hues. */
+  --theme-cyan: #55c8e8;
+  --theme-amber: #e7b65c;
+  --theme-emerald: #54c99a;
+
+  /* The only colour a theme changes */
+  --color-accent: var(--theme-cyan);
+
+  /* Roles derived from the palette */
+  --color-accent-hover: color-mix(in srgb, var(--color-accent) 85%, white);
+  --color-accent-active: color-mix(in srgb, var(--color-accent) 85%, black);
+  --color-accent-subtle: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --color-on-accent: var(--color-bg);
+  --color-border-control: var(--color-text-muted);
+  --color-hover: color-mix(in srgb, var(--color-text) 6%, transparent);
+  --color-active: color-mix(in srgb, var(--color-text) 11%, transparent);
+
+  /* Typography. Fonts are used when installed; nothing is downloaded. */
+  --font-ui: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* The name and headings: the larger cut of the same system fonts */
+  --font-display: Inter, 'Segoe UI Variable Display', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --leading-tight: 1.2;
+  --leading-normal: 1.55;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Shape and elevation */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --border-width: 1px;
+  --border-default: var(--border-width) solid var(--color-border);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5);
+  --shadow-window: 0 2px 6px rgb(0 0 0 / 0.35), 0 28px 64px -16px rgb(0 0 0 / 0.75);
+
+  /* Focus */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* Motion */
+  --duration-button: 120ms;
+  --duration-small: 160ms;
+  --duration-window: 200ms;
+  --duration-entrance: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Controls: touch-sized unless a precise pointer is available on desktop */
+  --control-height: 2.75rem;
+}
+
+@media (width >= 768px) {
+  :root {
+    --text-2xl: 2.25rem;
+  }
+}
+
+@media (width >= 768px) and (pointer: fine) {
+  :root {
+    --control-height: 2.5rem;
+  }
+}
+
+/* Themes. Cyan is the default above. */
+:root[data-theme='amber'] {
+  --color-accent: var(--theme-amber);
+}
+
+:root[data-theme='emerald'] {
+  --color-accent: var(--theme-emerald);
+}
+
+/* Contrast: promote each text and border role one step within the palette */
+:root[data-contrast='high'] {
+  --color-text-secondary: #f4f7fb;
+  --color-text-muted: #9aa8b8;
+  --color-border: #687789;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-secondary: #f4f7fb;
+    --color-text-muted: #9aa8b8;
+    --color-border: #687789;
+  }
+}
+
+/* Motion: an explicit in-app choice wins over the operating system setting */
+:root[data-motion='reduce'] {
+  --duration-button: 0ms;
+  --duration-small: 0ms;
+  --duration-window: 0ms;
+  --duration-entrance: 0ms;
+  --spin-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) {
+    --duration-button: 0ms;
+    --duration-small: 0ms;
+    --duration-window: 0ms;
+    --duration-entrance: 0ms;
+    --spin-play-state: paused;
+  }
+}

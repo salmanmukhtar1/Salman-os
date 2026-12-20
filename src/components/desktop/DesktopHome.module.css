@@ -1,0 +1,270 @@
+/*
+ * The desktop is laid out like a title page: the name stands at the bottom left, the
+ * index at the bottom right, and the space above belongs to NEURAL FLOW.
+ */
+.home {
+  display: none;
+}
+
+@media (width >= 768px) {
+  .home {
+    display: block;
+    height: 100%;
+    overflow: auto;
+    /* Sizes below follow the open desktop, between the status bar and the dock */
+    container-type: size;
+  }
+}
+
+.page {
+  display: grid;
+  align-content: end;
+  gap: var(--space-5);
+  min-height: 100%;
+  padding: clamp(var(--space-2), 5cqh, 4rem) clamp(var(--space-4), 4cqw, 6rem);
+}
+
+.welcome {
+  display: grid;
+  gap: clamp(var(--space-4), 6cqh, 4rem);
+}
+
+.title {
+  --name-size: clamp(2.75rem, min(11cqw, 19cqh), 10rem);
+}
+
+.eyebrow {
+  width: fit-content;
+  margin-bottom: clamp(var(--space-1), 2cqh, 1.25rem);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.intro {
+  width: fit-content;
+  margin-top: clamp(var(--space-2), 4cqh, 2.5rem);
+}
+
+.tagline {
+  font-size: clamp(var(--text-lg), 1.2cqw, 1.5rem);
+}
+
+.lead {
+  color: var(--color-text-secondary);
+  font-size: clamp(var(--text-md), 0.95cqw, 1.25rem);
+}
+
+/* An index of places to go, not a row of competing buttons */
+.actions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actions li {
+  border-top: var(--border-width) solid var(--line);
+}
+
+.actions li:last-child {
+  border-bottom: var(--border-width) solid var(--line);
+}
+
+.welcome,
+.monitor {
+  --line: color-mix(in srgb, var(--color-text) 20%, transparent);
+}
+
+.action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: clamp(var(--control-height), 10cqh, 5rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The line above the action fills with colour from the left */
+.action::before {
+  position: absolute;
+  top: calc(-1 * var(--border-width));
+  left: 0;
+  width: 100%;
+  height: var(--border-width);
+  background: var(--color-accent);
+  content: '';
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale var(--duration-entrance) var(--ease-standard);
+}
+
+.action:hover::before,
+.action:focus-visible::before {
+  scale: 1;
+}
+
+.actionLabel {
+  font-size: clamp(var(--text-xl), 1.6cqw, 2rem);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.015em;
+  line-height: var(--leading-tight);
+}
+
+.opens {
+  margin-left: auto;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.arrow {
+  flex: none;
+  margin-right: var(--space-1);
+  color: var(--color-text-secondary);
+  stroke-width: 1.5;
+  transition:
+    translate var(--duration-small) var(--ease-standard),
+    color var(--duration-small) var(--ease-standard);
+}
+
+/* The arrow moves, not the row, so the pointer never loses it */
+.action:hover .arrow,
+.action:focus-visible .arrow {
+  translate: var(--space-1) 0;
+  color: var(--color-accent);
+}
+
+.action:active .actionLabel {
+  color: var(--color-accent);
+}
+
+.hint {
+  width: fit-content;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.hint kbd {
+  color: var(--color-text);
+}
+
+.monitor {
+  display: none;
+}
+
+.monitorTitle {
+  padding-bottom: var(--space-2);
+  border-bottom: var(--border-width) solid var(--line);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+}
+
+.facts div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+}
+
+.facts dt {
+  color: var(--color-text-secondary);
+}
+
+.facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Settings are stored in lower case */
+.facts dd::first-letter {
+  text-transform: uppercase;
+}
+
+/* Side by side once both columns are comfortable, or when there is no height to stack */
+@media (width >= 960px) or ((width >= 768px) and (height < 40rem)) {
+  .welcome {
+    /* The name never gives way: on narrow screens the index does */
+    grid-template-columns: minmax(min-content, 1fr) minmax(0, 0.72fr);
+    align-items: end;
+    column-gap: clamp(var(--space-5), 6cqw, 8rem);
+  }
+}
+
+@media (width >= 1100px) {
+  .page {
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+  }
+
+  .welcome {
+    grid-row: 2;
+  }
+
+  /* Above the index, on its right edge */
+  .monitor {
+    display: block;
+    grid-row: 1;
+    justify-self: end;
+    width: 15rem;
+  }
+}
+
+/* Too low to stand above the index, the monitor moves beside it */
+@media (width >= 1100px) and (height < 44rem) {
+  .page {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    align-content: end;
+    align-items: end;
+    gap: clamp(var(--space-5), 5cqw, 5rem);
+  }
+
+  .welcome,
+  .monitor {
+    grid-row: 1;
+  }
+
+  .monitor {
+    width: 100%;
+  }
+
+  .welcome {
+    column-gap: var(--space-6);
+  }
+
+  .title {
+    --name-size: clamp(2.75rem, min(7cqw, 19cqh), 10rem);
+  }
+}
+
+/* A phone on its side counts as desktop, with little height to spare */
+@media (height < 34rem) {
+  .tagline {
+    font-size: var(--text-md);
+  }
+
+  .lead {
+    font-size: var(--text-sm);
+  }
+
+  .actionLabel {
+    font-size: var(--text-lg);
+  }
+
+  .hint {
+    margin-top: var(--space-2);
+  }
+}

@@ -1,0 +1,77 @@
+.terminal {
+  position: relative;
+  height: 100%;
+  padding: var(--space-4);
+  overflow: auto;
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  cursor: text;
+}
+
+.welcome {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.entry {
+  white-space: pre-wrap;
+}
+
+.entry[data-type='output'],
+.entry[data-type='error'] {
+  margin-bottom: var(--space-3);
+}
+
+.entry[data-type='output'] {
+  color: var(--color-text-secondary);
+}
+
+.entry[data-type='error'] {
+  color: var(--color-error);
+}
+
+.prompt {
+  color: var(--color-accent);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  border-bottom: 2px solid transparent;
+}
+
+/* The whole command line shows focus, rather than a box around the input */
+.line:focus-within {
+  border-bottom-color: var(--color-accent);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.input {
+  flex: 1 1 10rem;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  caret-color: var(--color-accent);
+  /* 16px or larger stops iOS zooming the page on focus */
+  font-size: var(--text-md);
+}
+
+/* Transparent borders become visible in forced colours, so focus needs its own colour */
+@media (forced-colors: active) {
+  .line {
+    border-bottom-color: Canvas;
+  }
+
+  .line:focus-within {
+    border-bottom-color: Highlight;
+  }
+}

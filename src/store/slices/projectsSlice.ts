@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { PayloadAction } from '@reduxjs/toolkit'
+import { repositories } from '../../features/projects/repositories'
 
 export interface GitHubProject {
   id: string
@@ -17,9 +18,8 @@ export interface ProjectsState {
   error: string | null
 }
 
-// Intentionally empty: verified repository data is added in Phase 7.
 const initialState: ProjectsState = {
-  projects: [],
+  projects: repositories,
   selectedProjectId: null,
   loading: false,
   error: null,

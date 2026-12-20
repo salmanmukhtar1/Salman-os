@@ -1,0 +1,32 @@
+/* Midnight blue, behind everything else in the desktop. The colours live here, not
+   in the tokens, so removing this component restores the original background. */
+.flow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(#0b1428, #070c19);
+  pointer-events: none;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:root[data-contrast='high'] .canvas {
+  opacity: 0.5;
+}
+
+@media (prefers-contrast: more) {
+  .canvas {
+    opacity: 0.5;
+  }
+}
+
+@media (forced-colors: active) {
+  .flow {
+    display: none;
+  }
+}

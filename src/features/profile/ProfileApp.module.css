@@ -1,0 +1,85 @@
+/* Set like a printed record: subjects on the left, what there is to say on the right */
+.intro {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-2) var(--space-4);
+}
+
+.role {
+  color: var(--color-accent);
+}
+
+.intro .name {
+  font-size: clamp(2.25rem, 9cqi, 4rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.lead {
+  margin-block: var(--space-1) var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+  text-wrap: balance;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  border-top: var(--border-default);
+}
+
+.section:last-child {
+  padding-bottom: var(--space-2);
+}
+
+.section p,
+.section dd {
+  max-width: 60ch;
+}
+
+.list,
+.tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.tags + p {
+  margin-top: var(--space-2);
+}
+
+.journey {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+}
+
+.journey dt {
+  color: var(--color-text-secondary);
+}
+
+.journey dd {
+  margin: 0;
+}
+
+@container (width >= 620px) {
+  .section {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}

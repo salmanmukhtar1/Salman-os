@@ -1,0 +1,63 @@
+/* A directory listing: one repository per line */
+.list {
+  margin: 0;
+  padding: 0;
+  border-bottom: var(--border-default);
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-top: var(--border-default);
+}
+
+.names h4 {
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: var(--space-2);
+}
+
+.path {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+/* The label, not the button's invisible edge, lines up with the text below */
+.back {
+  margin-left: calc(-1 * var(--space-4));
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+.heading h3 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.03em;
+}
+
+@container (width >= 560px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--space-5);
+    padding-block: var(--space-3);
+  }
+
+  .rowActions {
+    grid-column: auto;
+  }
+}

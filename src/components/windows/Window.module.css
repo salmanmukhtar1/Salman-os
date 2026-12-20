@@ -1,0 +1,178 @@
+/* Mobile first: the active window fills the workspace as a single panel. */
+.window {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  animation: window-in var(--duration-window) var(--ease-standard);
+}
+
+.window[hidden] {
+  display: none;
+}
+
+/* Focused by script when it opens; the active frame styling already shows it. */
+.window:focus {
+  outline: none;
+}
+
+.titleBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  border-bottom: var(--border-default);
+  background: var(--color-surface);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobileIcon {
+  flex: none;
+  color: var(--color-accent);
+}
+
+/* Doubled selectors outrank the button styles wherever they load */
+.titleBar .arrange,
+.titleBar .desktopControl {
+  display: none;
+}
+
+.body {
+  /* Keeps text hidden for screen readers inside, so it cannot stretch the workspace */
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* Applications adapt to their window's width, not the screen's */
+  container-type: inline-size;
+}
+
+.resizeHandle {
+  display: none;
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@media (width < 768px) {
+  .window {
+    /* Desktop position and size are inline styles; ignore them here */
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+  }
+
+  .window[data-active='false'] {
+    display: none;
+  }
+}
+
+@media (width >= 768px) {
+  .window {
+    inset: 0 auto auto 0;
+    border: var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-window);
+  }
+
+  .window[data-active='true'] {
+    border-color: color-mix(in srgb, var(--color-text) 24%, var(--color-surface));
+  }
+
+  .titleBar {
+    padding-left: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .body {
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+
+  .window[data-maximized='true'] .titleBar {
+    cursor: default;
+  }
+
+  .window[data-active='false'] .title {
+    color: var(--color-text-secondary);
+  }
+
+  .titleBar .arrange,
+  .titleBar .desktopControl {
+    display: inline-flex;
+  }
+
+  .window[data-active='true'] .arrange {
+    color: var(--color-accent);
+  }
+
+  .mobileIcon {
+    display: none;
+  }
+
+  .resizeHandle {
+    position: absolute;
+    display: block;
+    touch-action: none;
+  }
+
+  .resizeHandle[data-edge='e'],
+  .resizeHandle[data-edge='w'] {
+    top: var(--control-height);
+    bottom: 0;
+    width: 10px;
+    cursor: ew-resize;
+  }
+
+  .resizeHandle[data-edge='s'] {
+    right: 0;
+    bottom: -5px;
+    left: 0;
+    height: 10px;
+    cursor: ns-resize;
+  }
+
+  .resizeHandle[data-edge='e'] {
+    right: -5px;
+  }
+
+  .resizeHandle[data-edge='w'] {
+    left: -5px;
+  }
+
+  .resizeHandle[data-edge='se'],
+  .resizeHandle[data-edge='sw'] {
+    bottom: -5px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .resizeHandle[data-edge='se'] {
+    right: -5px;
+    cursor: nwse-resize;
+  }
+
+  .resizeHandle[data-edge='sw'] {
+    left: -5px;
+    cursor: nesw-resize;
+  }
+}

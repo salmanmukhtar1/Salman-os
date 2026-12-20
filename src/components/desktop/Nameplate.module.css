@@ -1,0 +1,16 @@
+/* One word per line: the box is only as wide as its longest word */
+.name {
+  width: min-content;
+  font-family: var(--font-display);
+  font-size: var(--name-size);
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+  overflow-wrap: normal;
+}
+
+/* The command line cursor from the site's icon. Decoration, so it has no spoken name. */
+.name::after {
+  color: var(--color-accent);
+  content: '_';
+  content: '_' / '';
+}

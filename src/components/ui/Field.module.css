@@ -1,0 +1,82 @@
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.required {
+  color: var(--color-text-secondary);
+  font-weight: var(--weight-regular);
+}
+
+.hint,
+.error {
+  font-size: var(--text-sm);
+}
+
+.hint {
+  color: var(--color-text-secondary);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-error);
+}
+
+.error svg {
+  flex: none;
+}
+
+.control {
+  display: block;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  color: var(--color-text);
+  /* 16px or larger stops iOS zooming the page on focus */
+  font-size: var(--text-md);
+  transition: border-color var(--duration-small) var(--ease-standard);
+}
+
+.control::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+.control:hover {
+  border-color: var(--color-text-secondary);
+}
+
+.control:focus-visible {
+  border-color: var(--color-accent);
+  outline-offset: 0;
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.control:disabled {
+  border-style: dashed;
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.control:disabled::placeholder {
+  color: var(--color-text-muted);
+}
+
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+}

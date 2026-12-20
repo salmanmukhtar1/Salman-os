@@ -7,6 +7,15 @@ export interface SettingsPreferences {
   contrastPreference: 'system' | 'high'
 }
 
+/** Every supported value, in display order. */
+export const preferenceOptions: {
+  readonly [K in keyof SettingsPreferences]: readonly SettingsPreferences[K][]
+} = {
+  theme: ['cyan', 'amber', 'emerald'],
+  motionPreference: ['system', 'reduce', 'full'],
+  contrastPreference: ['system', 'high'],
+}
+
 export interface SettingsState {
   preferences: SettingsPreferences
 }

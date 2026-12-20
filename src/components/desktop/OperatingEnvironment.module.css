@@ -1,0 +1,48 @@
+.environment {
+  /* Holds NEURAL FLOW behind the desktop */
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--color-accent) 7%, transparent),
+      transparent 60%
+    ),
+    var(--color-bg);
+
+  /* The dock's surface. There is no backdrop blur: over a moving background it costs
+     many frames on devices without a graphics card. */
+  --dock-surface: rgb(16 22 33 / 0.94);
+  --dock-border: color-mix(in srgb, var(--color-text) 14%, transparent);
+}
+
+:root[data-contrast='high'] .environment {
+  --dock-surface: var(--color-surface);
+  --dock-border: var(--color-border);
+}
+
+@media (prefers-contrast: more) or (prefers-reduced-transparency: reduce) {
+  .environment {
+    --dock-surface: var(--color-surface);
+    --dock-border: var(--color-border);
+  }
+}
+
+.workspace {
+  position: relative;
+  /* Contains window stacking, so windows never cover the dock or status bar */
+  isolation: isolate;
+  overflow: hidden;
+}
+
+@media (width >= 768px) {
+  .workspace {
+    margin: var(--space-3);
+  }
+}

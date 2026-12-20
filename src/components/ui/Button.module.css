@@ -1,0 +1,93 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--duration-button);
+  transition-timing-function: var(--ease-standard);
+}
+
+.button svg {
+  flex: none;
+}
+
+.primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.primary:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+.primary:active {
+  background: var(--color-accent-active);
+  color: var(--color-on-accent);
+}
+
+.secondary {
+  border-color: var(--color-border-control);
+  background: var(--color-surface-elevated);
+}
+
+.secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.secondary:active {
+  background: var(--color-accent-subtle);
+  color: var(--color-text);
+}
+
+.ghost:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.ghost:active {
+  background: var(--color-active);
+  color: var(--color-text);
+}
+
+.danger {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.danger:hover {
+  background: color-mix(in srgb, var(--color-error) 12%, transparent);
+  color: var(--color-error);
+}
+
+.danger:active {
+  background: color-mix(in srgb, var(--color-error) 20%, transparent);
+  color: var(--color-error);
+}
+
+.icon {
+  width: var(--control-height);
+  padding: 0;
+}
+
+/* Last, so it overrides every variant and its hover and active states */
+.button:disabled {
+  border: var(--border-width) dashed var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}

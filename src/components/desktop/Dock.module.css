@@ -1,0 +1,156 @@
+.dock {
+  border-top: var(--border-default);
+  background: var(--color-bg-secondary);
+}
+
+.list {
+  display: flex;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+}
+
+.list li {
+  flex: 1;
+  min-width: 0;
+}
+
+.button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 3.25rem;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--duration-button);
+  transition-timing-function: var(--ease-standard);
+}
+
+.button:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.button:active {
+  background: var(--color-active);
+}
+
+.button:focus-visible {
+  outline-offset: -2px;
+}
+
+.button[data-state='active'] {
+  background: var(--color-hover);
+  color: var(--color-accent);
+}
+
+/* Running indicator: a dot when open, a ring when minimized, a bar when active */
+.button:where([data-state]:not([data-state='closed']))::after {
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  content: '';
+}
+
+.button[data-state='active']::after {
+  width: 20px;
+}
+
+.button[data-state='minimized']::after {
+  bottom: 1px;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.label {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+}
+
+@media (width >= 768px) {
+  .dock {
+    justify-self: center;
+    margin-bottom: var(--space-3);
+    border: var(--border-width) solid var(--dock-border);
+    border-radius: var(--radius-lg);
+    background: var(--dock-surface);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .list {
+    gap: var(--space-1);
+  }
+
+  .list li {
+    flex: auto;
+  }
+
+  .button {
+    padding-inline: var(--space-3);
+  }
+
+  .button svg {
+    stroke-width: 1.5;
+    transition: translate var(--duration-button) var(--ease-standard);
+  }
+
+  /* The icon rises, not the button, so the pointer never loses it */
+  .button:hover svg {
+    translate: 0 -2px;
+  }
+
+  :root[data-motion='reduce'] .button:hover svg {
+    translate: none;
+  }
+
+  /* Names break only when a large browser text size leaves no room for them */
+  .label {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .button:hover svg {
+    translate: none;
+  }
+}
+
+/* Forced colours (Windows contrast themes) drop backgrounds, which carry state here */
+@media (forced-colors: active) {
+  .button:where([data-state]:not([data-state='closed']))::after {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+
+  .button[data-state='minimized']::after {
+    border-color: ButtonText;
+    background: transparent;
+  }
+
+  .button[data-state='active'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

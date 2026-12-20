@@ -1,0 +1,22 @@
+.surface {
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.window {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.elevated {
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-md);
+}
+
+@media (width >= 768px) {
+  .surface {
+    padding: var(--space-5);
+  }
+}

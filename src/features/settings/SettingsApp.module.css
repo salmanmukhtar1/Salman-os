@@ -1,0 +1,52 @@
+.swatch {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+}
+
+.swatch[data-swatch='cyan'] {
+  background: var(--theme-cyan);
+}
+
+.swatch[data-swatch='amber'] {
+  background: var(--theme-amber);
+}
+
+.swatch[data-swatch='emerald'] {
+  background: var(--theme-emerald);
+}
+
+/* These all act on floating windows or need a keyboard, so mobile omits them */
+.shortcuts {
+  display: none;
+}
+
+.shortcuts dl {
+  margin: 0;
+}
+
+.shortcuts dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-2);
+  border-bottom: var(--border-default);
+}
+
+.shortcuts dt {
+  flex: 0 0 14rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.shortcuts dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+@media (width >= 768px) {
+  .shortcuts {
+    display: grid;
+    gap: var(--space-3);
+  }
+}
