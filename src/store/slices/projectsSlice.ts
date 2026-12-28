@@ -8,6 +8,8 @@ export interface GitHubProject {
   description: string
   repositoryUrl: string
   technologies: string[]
+  imageUrl?: string
+  imageAlt?: string
   verificationStatus: 'confirmed' | 'unidentified'
 }
 

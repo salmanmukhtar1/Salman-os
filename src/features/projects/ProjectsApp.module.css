@@ -8,7 +8,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
   padding-block: var(--space-4);
@@ -33,6 +33,33 @@
   font-size: var(--text-sm);
 }
 
+.description {
+  max-width: 68ch;
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.thumbnail {
+  width: 4.75rem;
+  aspect-ratio: 9 / 16;
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  object-position: top;
+}
+
+.preview {
+  display: block;
+  width: min(100%, 22rem);
+  max-height: 36rem;
+  margin-inline: auto;
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  object-fit: contain;
+  background: var(--color-surface-elevated);
+}
+
 /* The label, not the button's invisible edge, lines up with the text below */
 .back {
   margin-left: calc(-1 * var(--space-4));
@@ -52,7 +79,7 @@
 
 @container (width >= 560px) {
   .row {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     gap: var(--space-5);
     padding-block: var(--space-3);
   }

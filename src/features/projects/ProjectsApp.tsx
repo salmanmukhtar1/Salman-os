@@ -22,9 +22,13 @@ const repositoryPath = (project: GitHubProject) => new URL(project.repositoryUrl
 function ProjectRow({ project }: { project: GitHubProject }) {
   return (
     <article className={styles.row}>
+      {project.imageUrl && (
+        <img className={styles.thumbnail} src={project.imageUrl} alt={project.imageAlt ?? ''} />
+      )}
       <div className={styles.names}>
         <h4>{project.name}</h4>
         <p className={styles.path}>{repositoryPath(project)}</p>
+        {project.description && <p className={styles.description}>{project.description}</p>}
       </div>
       <ProjectBadge status={project.verificationStatus} />
       <div className={styles.rowActions}>
@@ -55,9 +59,9 @@ function Inventory({ projects, query, onQueryChange }: InventoryProps) {
   return (
     <div className={shared.app}>
       <div className={shared.stack}>
-        <h3>GitHub repositories</h3>
+        <h3>Projects and repositories</h3>
         <p className={shared.secondary}>
-          Names and links confirmed by the owner. This is a fixed list, not live GitHub data.
+          A selection of my work and verified repository links. This list is maintained in the portfolio.
         </p>
       </div>
       <Field label="Search repositories">
@@ -125,6 +129,9 @@ function ProjectDetails({ project }: { project: GitHubProject }) {
         </p>
         {project.technologies.length > 0 && <p>Technologies: {project.technologies.join(', ')}</p>}
       </div>
+      {project.imageUrl && (
+        <img className={styles.preview} src={project.imageUrl} alt={project.imageAlt ?? ''} />
+      )}
       <div className={shared.actions}>
         <ExternalLink href={project.repositoryUrl} variant="primary">
           Open on GitHub
